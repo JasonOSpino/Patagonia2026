@@ -1,9 +1,9 @@
 // Offline cache. VERSION is rewritten by build.py on every build, which is what
 // makes phones notice an update ("Update available. Tap to refresh.").
-const VERSION = "2026-11-30T19:12-03:00";
+const VERSION = "2026-11-30T19:25-03:00";
 const CACHE = "trip-" + VERSION;
 const FILES = ["./", "index.html", "style.css", "app.js", "data.json", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+  "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))));
