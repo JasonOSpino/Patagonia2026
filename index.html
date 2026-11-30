@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C2430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Patagonia">
+<title>Patagonia 2026</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<noscript>This app needs JavaScript.</noscript>
+
+<!-- Lock -->
+<section id="lock" class="screen dark" hidden>
+  <form id="lockForm" class="gate">
+    <h1 class="mast">Patagonia <span>2026</span></h1>
+    <label for="pw" class="cap">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label class="check"><input id="remember" type="checkbox" checked> Remember this device</label>
+    <button type="submit" class="btn solid" id="unlockBtn">Unlock</button>
+    <p id="lockMsg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<!-- Person picker -->
+<section id="pick" class="screen dark" hidden>
+  <div class="gate">
+    <p class="cap">Patagonia 2026</p>
+    <h1 class="mast small">Who are you?</h1>
+    <div id="people" class="names"></div>
+  </div>
+</section>
+
+<!-- Route overview -->
+<section id="overview" class="screen dark" hidden>
+  <div class="ov">
+    <div class="ov-top"><h1 class="mast small">The route</h1><button id="skipOv" class="link">Skip</button></div>
+    <div id="ovMap" class="ovmap"></div>
+    <ol class="legend" id="legend"></ol>
+    <p class="strip" id="strip"></p>
+    <button id="goItin" class="btn solid wide">Go to itinerary</button>
+  </div>
+</section>
+
+<!-- Main -->
+<section id="main" class="screen" hidden>
+  <header class="rail">
+    <a href="#/" class="rail-home" id="railHome">Patagonia 2026</a>
+    <nav class="rail-nav">
+      <a href="#/" id="navItin">Itinerary</a>
+      <a href="#/info" id="navInfo">Info</a>
+      <button id="menuBtn" aria-haspopup="dialog">Menu</button>
+    </nav>
+  </header>
+  <button id="next" class="next-line" hidden></button>
+  <main id="view"></main>
+</section>
+
+<!-- Print-only copy of everything -->
+<div id="print" aria-hidden="true"></div>
+
+<!-- Menu -->
+<dialog id="menu">
+  <p id="menuWho" class="cap"></p>
+  <button data-act="switch">Switch person</button>
+  <button data-act="overview">Route overview</button>
+  <button data-act="print">Print / Save as PDF</button>
+  <button data-act="lock">Lock / forget this device</button>
+  <p class="fine" id="menuBuilt"></p>
+  <p class="fine" id="menuOffline"></p>
+  <button data-act="close" class="close">Close</button>
+</dialog>
+
+<!-- Show-to-driver card -->
+<dialog id="driver"><p id="driverText"></p><button class="close" id="driverClose">Close</button></dialog>
+
+<button id="updateToast" class="toast" hidden>Update available. Tap to refresh.</button>
+<div id="copied" class="toast" hidden>Copied</div>
+</body>
+</html>
